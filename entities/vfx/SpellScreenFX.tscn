@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cyjet8p3j8phu"]
+
+[ext_resource type="Script" uid="uid://dmvf8bwptksn2" path="res://entities/vfx/spell_screen_fx.gd" id="1_142r7"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_142r7"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_6dgq4"]
+offsets = PackedFloat32Array(0.52970296, 1)
+colors = PackedColorArray(0, 0, 0, 0.043137256, 1, 1, 1, 0.69803923)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_n88u6"]
+gradient = SubResource("Gradient_6dgq4")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_6dgq4"]
+blend_mode = 1
+
+[node name="SpellScreenFx" type="CanvasLayer" unique_id=734530932]
+layer = 10
+script = ExtResource("1_142r7")
+
+[node name="ReadyBorder" type="TextureRect" parent="." unique_id=1536043706]
+material = SubResource("CanvasItemMaterial_142r7")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_n88u6")
+
+[node name="FlashOverlay" type="ColorRect" parent="." unique_id=1109058578]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("CanvasItemMaterial_6dgq4")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

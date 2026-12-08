@@ -1,0 +1,93 @@
+[gd_resource type="Resource" script_class="HeroData" format=3 uid="uid://bhrlrof4ra04a"]
+
+[ext_resource type="Script" uid="uid://c3oc7almcm25y" path="res://resources/HeroData.gd" id="1_wb7v4"]
+[ext_resource type="PackedScene" uid="uid://ogtdv607xfkg" path="res://entities/spells/MashaSpellCard.tscn" id="2_mx4n2"]
+[ext_resource type="Texture2D" uid="uid://bwirxl7vg13bh" path="res://assets/sprites/characters/Masha-sheet.png" id="3_mx4n2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mx4n2"]
+atlas = ExtResource("3_mx4n2")
+region = Rect2(105, 0, 21, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i71j2"]
+atlas = ExtResource("3_mx4n2")
+region = Rect2(84, 0, 21, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dr38l"]
+atlas = ExtResource("3_mx4n2")
+region = Rect2(0, 0, 21, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j01t4"]
+atlas = ExtResource("3_mx4n2")
+region = Rect2(0, 0, 21, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0g1hk"]
+atlas = ExtResource("3_mx4n2")
+region = Rect2(21, 0, 21, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d5y7o"]
+atlas = ExtResource("3_mx4n2")
+region = Rect2(42, 0, 21, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ss7ii"]
+atlas = ExtResource("3_mx4n2")
+region = Rect2(63, 0, 21, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3bwn0"]
+atlas = ExtResource("3_mx4n2")
+region = Rect2(84, 0, 21, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tbjwb"]
+atlas = ExtResource("3_mx4n2")
+region = Rect2(105, 0, 21, 36)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g3lhm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mx4n2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i71j2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dr38l")
+}],
+"loop": 1,
+"name": &"activate_spell",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j01t4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0g1hk")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d5y7o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ss7ii")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3bwn0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tbjwb")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 6.5
+}]
+
+[resource]
+script = ExtResource("1_wb7v4")
+sprite_frames = SubResource("SpriteFrames_g3lhm")
+theme_color = Color(0.5735173, 0.48315996, 1, 1)
+spell_card_scene = ExtResource("2_mx4n2")
+metadata/_custom_type_script = "uid://c3oc7almcm25y"

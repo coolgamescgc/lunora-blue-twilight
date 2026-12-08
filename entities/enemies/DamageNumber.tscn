@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dnnjqi1y1qcr4"]
+
+[ext_resource type="Script" uid="uid://4n0so54ay2rv" path="res://entities/enemies/damage_numbers.gd" id="1_al8uf"]
+[ext_resource type="FontFile" uid="uid://bmb6t8oufbm5v" path="res://assets/fonts/Times New Roman/TimesNewRomanPS-BoldItalicMT.woff" id="1_ftk0t"]
+
+[node name="DamageNumber" type="Label3D" unique_id=1292661460]
+pixel_size = 0.015
+billboard = 1
+no_depth_test = true
+font = ExtResource("1_ftk0t")
+outline_size = 8
+script = ExtResource("1_al8uf")

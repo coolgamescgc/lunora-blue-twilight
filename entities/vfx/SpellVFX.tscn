@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://c5q6bq3qcns7f"]
+
+[ext_resource type="Texture2D" uid="uid://cvvtt787cy6km" path="res://assets/sprites/SurvivorsStarterKit_v1.0/Effects/FX_Sparkle.png" id="1_u63mc"]
+[ext_resource type="Texture2D" uid="uid://dg6e6cexbgrl0" path="res://assets/sprites/SurvivorsStarterKit_v1.0/Effects/FX_Level_Up.png" id="2_yqm7i"]
+[ext_resource type="Script" uid="uid://cfmbuu3kmsrne" path="res://entities/vfx/spell_vfx.gd" id="3_yqm7i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s6ffc"]
+atlas = ExtResource("1_u63mc")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bp061"]
+atlas = ExtResource("1_u63mc")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lfoau"]
+atlas = ExtResource("1_u63mc")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qlkn4"]
+atlas = ExtResource("1_u63mc")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_erptn"]
+atlas = ExtResource("2_yqm7i")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alhnn"]
+atlas = ExtResource("2_yqm7i")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bekss"]
+atlas = ExtResource("2_yqm7i")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hcjuf"]
+atlas = ExtResource("2_yqm7i")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hh4n7"]
+atlas = ExtResource("2_yqm7i")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i2o80"]
+atlas = ExtResource("2_yqm7i")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_08m8o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s6ffc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bp061")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lfoau")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qlkn4")
+}],
+"loop": 2,
+"name": &"fx_sparkle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_erptn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alhnn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bekss")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hcjuf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hh4n7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i2o80")
+}],
+"loop": 2,
+"name": &"fx_spell",
+"speed": 5.0
+}]
+
+[node name="SpellVfx" type="AnimatedSprite3D" unique_id=170090724]
+pixel_size = 0.05
+billboard = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_08m8o")
+animation = &"fx_sparkle"
+script = ExtResource("3_yqm7i")

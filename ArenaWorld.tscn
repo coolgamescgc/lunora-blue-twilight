@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://cvver0yxecdqt"]
+
+[ext_resource type="Shader" uid="uid://ngl6ypx0q6a2" path="res://assets/shaders/PixelWinterGround.gdshader" id="1_3t6or"]
+[ext_resource type="PackedScene" uid="uid://btubhvu23dvv5" path="res://entities/player/Player.tscn" id="1_kaww8"]
+[ext_resource type="Script" uid="uid://bhl5812o7odvu" path="res://entities/enemies/enemy_spawner.gd" id="3_rdj7h"]
+[ext_resource type="Script" uid="uid://cwjk163hegrem" path="res://entities/enemies/EnemyData.gd" id="4_qw8xb"]
+[ext_resource type="Resource" uid="uid://jenmxomf4kmb" path="res://entities/enemies/CultistData.tres" id="5_rps8e"]
+[ext_resource type="PackedScene" uid="uid://cyjet8p3j8phu" path="res://entities/vfx/SpellScreenFX.tscn" id="6_rps8e"]
+[ext_resource type="Script" uid="uid://bq8a1r8q8vtxs" path="res://ArenaWorld.gd" id="7_arena"]
+[ext_resource type="PackedScene" uid="uid://bqak802q1ohho" path="res://ui/ArenaHUD.tscn" id="8_hud"]
+[ext_resource type="Shader" uid="uid://342eqarueh2a" path="res://assets/shaders/ArenaFlameBarrier.gdshader" id="9_lw3m3"]
+
+[sub_resource type="Environment" id="Environment_mdck7"]
+background_mode = 1
+background_color = Color(0.039215688, 0.05882353, 0.12156863, 1)
+glow_enabled = true
+glow_intensity = 1.2
+glow_bloom = 0.3
+fog_enabled = true
+fog_light_color = Color(0.074360855, 0.1125833, 0.21764526, 1)
+fog_density = 0.05
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mdck7"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 1.0
+emission_ring_radius = 14.0
+emission_ring_inner_radius = 13.8
+emission_ring_cone_angle = 90.0
+gravity = Vector3(0, 3, 0)
+color = Color(0.72156864, 0.3019608, 1, 1)
+
+[sub_resource type="Gradient" id="Gradient_0swbi"]
+offsets = PackedFloat32Array(0.28911564, 0.6938776)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wvn5u"]
+gradient = SubResource("Gradient_0swbi")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_471bn"]
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_wvn5u")
+billboard_mode = 2
+billboard_keep_scale = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_q7vo6"]
+material = SubResource("StandardMaterial3D_471bn")
+size = Vector2(0.2, 0.8)
+orientation = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q7vo6"]
+render_priority = -1
+shader = ExtResource("9_lw3m3")
+shader_parameter/flame_core = Color(0.65, 0.92, 1, 1)
+shader_parameter/flame_mid = Color(0.68, 0.25, 1, 0.85)
+shader_parameter/flame_dark = Color(0.18, 0.05, 0.42, 0.9)
+shader_parameter/pixel_steps = 160.0
+shader_parameter/radial_wobble = 0.65
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mdck7"]
+top_radius = 14.0
+bottom_radius = 14.0
+height = 1.5
+rings = 8
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kaww8"]
+render_priority = 0
+shader = ExtResource("1_3t6or")
+shader_parameter/pixel_density = 18.5050006889875
+shader_parameter/macro_scale = 5.0
+shader_parameter/wind_stretch = 1.0
+shader_parameter/micro_scale = 1.0
+shader_parameter/dirt_dark = Color(0.06, 0.06, 0.08, 1)
+shader_parameter/dirt_light = Color(0.14, 0.13, 0.16, 1)
+shader_parameter/snow_deep = Color(0.3567332, 0.44836426, 0.63960034, 1)
+shader_parameter/snow_mid = Color(0.42, 0.51, 0.68, 1)
+shader_parameter/snow_bright = Color(0.72, 0.8, 0.92, 1)
+shader_parameter/ice_deep = Color(0.28, 0.5, 0.72, 1)
+shader_parameter/ice_bright = Color(0.58, 0.82, 0.98, 1)
+shader_parameter/bump_strength = 1.6
+shader_parameter/sparkle_density = 0.35
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_mdck7"]
+size = Vector2(100, 100)
+
+[node name="ArenaWorld" type="Node3D" unique_id=2139495669]
+script = ExtResource("7_arena")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1431932533]
+environment = SubResource("Environment_mdck7")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=610653079]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 0, 0)
+light_color = Color(0.65882355, 0.78039217, 1, 1)
+shadow_enabled = true
+
+[node name="ArenaBarrier" type="GPUParticles3D" parent="." unique_id=1556592272 groups=["barrier"]]
+amount = 400
+lifetime = 1.5
+visibility_aabb = AABB(-16, -2, -16, 32, 10, 32)
+process_material = SubResource("ParticleProcessMaterial_mdck7")
+draw_pass_1 = SubResource("PlaneMesh_q7vo6")
+
+[node name="ArenaBarrier2" type="MeshInstance3D" parent="." unique_id=682336168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+material_override = SubResource("ShaderMaterial_q7vo6")
+mesh = SubResource("CylinderMesh_mdck7")
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=314003979]
+material_override = SubResource("ShaderMaterial_kaww8")
+mesh = SubResource("PlaneMesh_mdck7")
+
+[node name="Player" parent="." unique_id=1270984713 instance=ExtResource("1_kaww8")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+
+[node name="EnemySpawner" type="Node3D" parent="." unique_id=822608507]
+unique_name_in_owner = true
+script = ExtResource("3_rdj7h")
+enemy_pool = Array[ExtResource("4_qw8xb")]([ExtResource("5_rps8e")])
+debug_mode = false
+
+[node name="SpawnTimer" type="Timer" parent="EnemySpawner" unique_id=1067779953]
+unique_name_in_owner = true
+wait_time = 1.2
+autostart = true
+
+[node name="SpellScreenFx" parent="." unique_id=734530932 instance=ExtResource("6_rps8e")]
+
+[node name="ArenaHUD" parent="." unique_id=1360884863 instance=ExtResource("8_hud")]
+unique_name_in_owner = true

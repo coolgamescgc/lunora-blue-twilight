@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://bocqwektie5dr"]
+
+[ext_resource type="Script" uid="uid://1vn732tmgndu" path="res://entities/spirit_souls/spirit_soul.gd" id="1_s1xjp"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_mdck7"]
+radius = 0.25
+
+[sub_resource type="Gradient" id="Gradient_ol3yw"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.8784314, 0.96862745, 0.98039216, 0.5176471, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_471bn"]
+gradient = SubResource("Gradient_ol3yw")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q7vo6"]
+blend_mode = 1
+shading_mode = 0
+albedo_texture = SubResource("GradientTexture2D_471bn")
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_mdck7"]
+material = SubResource("StandardMaterial3D_q7vo6")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mdck7"]
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="Gradient" id="Gradient_s1xjp"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_s1xjp"]
+gradient = SubResource("Gradient_s1xjp")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_471bn"]
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("GradientTexture2D_s1xjp")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_q7vo6"]
+material = SubResource("StandardMaterial3D_471bn")
+size = Vector2(0.15, 0.15)
+
+[node name="SpiritSoul" type="Area3D" unique_id=1491129774 groups=["souls"]]
+script = ExtResource("1_s1xjp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=509899405]
+shape = SubResource("SphereShape3D_mdck7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1430226106]
+mesh = SubResource("QuadMesh_mdck7")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1529145062]
+amount = 14
+lifetime = 0.35000000000000003
+process_material = SubResource("ParticleProcessMaterial_mdck7")
+draw_pass_1 = SubResource("QuadMesh_q7vo6")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=112270353]
+light_color = Color(0.54901963, 0.9019608, 1, 1)
+light_energy = 1.2
+omni_range = 3.5

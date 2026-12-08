@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://ogtdv607xfkg"]
+
+[ext_resource type="Script" uid="uid://ddh50vhiwhoph" path="res://entities/spells/masha_spell_card.gd" id="1_hme53"]
+[ext_resource type="Shader" uid="uid://cp14nqynjrru8" path="res://entities/spells/GiantSnowflake.gdshader" id="2_38sni"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q7vo6"]
+render_priority = -1
+shader = ExtResource("2_38sni")
+shader_parameter/pixel_grid = 64.0
+shader_parameter/base_color = Color(0.65, 0.55, 1, 1)
+shader_parameter/flash_amount = 1.0
+shader_parameter/alpha_fade = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_mdck7"]
+size = Vector2(11, 11)
+orientation = 1
+
+[node name="MashaSpellCard" type="Node3D" unique_id=1237005789]
+script = ExtResource("1_hme53")
+
+[node name="SnowflakeMesh" type="MeshInstance3D" parent="." unique_id=1717792746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+material_override = SubResource("ShaderMaterial_q7vo6")
+mesh = SubResource("QuadMesh_mdck7")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=243441977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+light_energy = 4.0
+omni_range = 9.0

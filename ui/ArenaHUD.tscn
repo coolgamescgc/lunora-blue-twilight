@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://bqak802q1ohho"]
+
+[ext_resource type="Script" uid="uid://co4255tyo734y" path="res://ui/arena_hud.gd" id="1_hud"]
+[ext_resource type="Script" uid="uid://w0lsmmvwltmh" path="res://ui/segmented_health_bar.gd" id="2_health"]
+[ext_resource type="Shader" uid="uid://sainls4p7rlg" path="res://ui/hero_name_gradient.gdshader" id="3_gradient"]
+[ext_resource type="FontFile" uid="uid://bmb6t8oufbm5v" path="res://assets/fonts/Times New Roman/TimesNewRomanPS-BoldItalicMT.woff" id="3_iyx48"]
+[ext_resource type="Script" uid="uid://b7v2u5fuwlrhk" path="res://ui/soul_flame_bar.gd" id="5_8bea4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hero_panel"]
+shader = ExtResource("3_gradient")
+shader_parameter/hero_color = Color(0.32, 0.49, 0.78, 1)
+shader_parameter/strength = 0.78
+
+[node name="ArenaHUD" type="CanvasLayer" unique_id=990740659]
+script = ExtResource("1_hud")
+
+[node name="HUDRoot" type="Control" parent="." unique_id=2034714955]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HealthBar" type="Control" parent="HUDRoot" unique_id=598456984]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(270, 22)
+layout_mode = 1
+anchors_preset = 0
+offset_left = 28.0
+offset_top = 26.0
+offset_right = 298.0
+offset_bottom = 60.0
+mouse_filter = 2
+script = ExtResource("2_health")
+
+[node name="SoulBar" type="Control" parent="HUDRoot" unique_id=1866633302]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 26.0
+offset_top = 73.0
+offset_right = 213.0
+offset_bottom = 88.0
+script = ExtResource("5_8bea4")
+
+[node name="ScoreLabel" type="Label" parent="HUDRoot" unique_id=2130651866]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 24.0
+offset_top = 92.0
+offset_right = 213.0
+offset_bottom = 130.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_iyx48")
+theme_override_font_sizes/font_size = 27
+text = "0"
+
+[node name="HeroPanel" type="ColorRect" parent="HUDRoot" unique_id=332302539]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_hero_panel")
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -220.0
+offset_top = 25.0
+offset_bottom = 77.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="HeroNameLabel" type="Label" parent="HUDRoot/HeroPanel" unique_id=285766961]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_right = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.94, 0.95, 1, 1)
+theme_override_fonts/font = ExtResource("3_iyx48")
+theme_override_font_sizes/font_size = 23
+text = "МАША"
+horizontal_alignment = 2
+vertical_alignment = 1

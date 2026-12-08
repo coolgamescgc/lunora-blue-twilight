@@ -1,0 +1,96 @@
+[gd_resource type="Resource" script_class="HeroData" format=3 uid="uid://cjilcdwr1y8ay"]
+
+[ext_resource type="Script" uid="uid://c3oc7almcm25y" path="res://resources/HeroData.gd" id="1_nnanf"]
+[ext_resource type="PackedScene" uid="uid://ogtdv607xfkg" path="res://entities/spells/MashaSpellCard.tscn" id="2_rx5yv"]
+[ext_resource type="Texture2D" uid="uid://dnivo2m3cw162" path="res://assets/sprites/characters/Alice-sheet.png" id="3_nnanf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rx5yv"]
+atlas = ExtResource("3_nnanf")
+region = Rect2(120, 0, 24, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uhgku"]
+atlas = ExtResource("3_nnanf")
+region = Rect2(96, 0, 24, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a634x"]
+atlas = ExtResource("3_nnanf")
+region = Rect2(0, 0, 24, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u8ym1"]
+atlas = ExtResource("3_nnanf")
+region = Rect2(0, 0, 24, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q0b08"]
+atlas = ExtResource("3_nnanf")
+region = Rect2(24, 0, 24, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t46lt"]
+atlas = ExtResource("3_nnanf")
+region = Rect2(48, 0, 24, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q0v8b"]
+atlas = ExtResource("3_nnanf")
+region = Rect2(72, 0, 24, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3m2f"]
+atlas = ExtResource("3_nnanf")
+region = Rect2(96, 0, 24, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_udmyu"]
+atlas = ExtResource("3_nnanf")
+region = Rect2(120, 0, 24, 36)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y8wnr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rx5yv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uhgku")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a634x")
+}],
+"loop": 1,
+"name": &"activate_spell",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u8ym1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q0b08")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t46lt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q0v8b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b3m2f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_udmyu")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 6.5
+}]
+
+[resource]
+script = ExtResource("1_nnanf")
+hero_name = "Алиса"
+sprite_frames = SubResource("SpriteFrames_y8wnr")
+theme_color = Color(0.82823724, 0, 0.20336711, 1)
+move_speed = 4.0
+attack_cooldown = 0.7
+spell_card_scene = ExtResource("2_rx5yv")
+metadata/_custom_type_script = "uid://c3oc7almcm25y"

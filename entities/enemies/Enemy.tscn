@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://v8fue6smkxnk"]
+
+[ext_resource type="Script" uid="uid://ctj52o40t68bf" path="res://entities/enemies/Enemy.gd" id="1_nwexf"]
+[ext_resource type="Script" uid="uid://cwjk163hegrem" path="res://entities/enemies/EnemyData.gd" id="2_82qr8"]
+
+[sub_resource type="Resource" id="Resource_oxdrg"]
+script = ExtResource("2_82qr8")
+metadata/_custom_type_script = "uid://cwjk163hegrem"
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_q7vo6"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_paah2"]
+
+[node name="Enemy" type="Area3D" unique_id=66293732 groups=["enemies"]]
+script = ExtResource("1_nwexf")
+data = SubResource("Resource_oxdrg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1065456636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("SphereShape3D_q7vo6")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1631276694]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+billboard = 1
+shaded = true
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_paah2")
+
+[node name="AttackCooldownTimer" type="Timer" parent="." unique_id=576633645]
+unique_name_in_owner = true
+one_shot = true
