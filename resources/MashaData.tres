@@ -89,5 +89,7 @@ animations = [{
 script = ExtResource("1_wb7v4")
 sprite_frames = SubResource("SpriteFrames_g3lhm")
 theme_color = Color(0.5735173, 0.48315996, 1, 1)
+damage_reduction = 0.25
+attack_damage = 18.0
 spell_card_scene = ExtResource("2_mx4n2")
 metadata/_custom_type_script = "uid://c3oc7almcm25y"

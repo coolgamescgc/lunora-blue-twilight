@@ -62,9 +62,9 @@ shader_parameter/pixel_steps = 160.0
 shader_parameter/radial_wobble = 0.65
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_mdck7"]
-top_radius = 14.0
+top_radius = 15.0
 bottom_radius = 14.0
-height = 1.5
+height = 2.5
 rings = 8
 cap_top = false
 cap_bottom = false
@@ -108,7 +108,7 @@ process_material = SubResource("ParticleProcessMaterial_mdck7")
 draw_pass_1 = SubResource("PlaneMesh_q7vo6")
 
 [node name="ArenaBarrier2" type="MeshInstance3D" parent="." unique_id=682336168]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2015605, 0)
 material_override = SubResource("ShaderMaterial_q7vo6")
 mesh = SubResource("CylinderMesh_mdck7")
 

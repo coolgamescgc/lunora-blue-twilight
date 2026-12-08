@@ -1,29 +1,23 @@
+# Player.gd — Полный скрипт игрока
+
 class_name Player
 extends CharacterBody3D
 
 const MAGIC_BOLT_SCENE = preload("res://entities/bolts/MagicBolt.tscn")
 const SPELL_VFX_SCENE = preload("res://entities/vfx/SpellVFX.tscn")
+const MAX_SOUL_LIGHT_ENERGY: float = 6.5
 
-signal spell_cast_started(hero_data: HeroData) # Сигнал начала каста (для вспышки экрана)
-
-var is_casting_spell: bool = false
-var sparkle_timer: float = 0.0
-
+signal spell_cast_started(hero_data: HeroData)
 signal hero_switched(hero_data: HeroData, slot_index: int)
 signal hero_cooldown_updated(slot_index: int, time_left: float)
-@export var party_heroes: Array[HeroData] = [] # [0] Маша, [1] Алиса, [2] Валя
-@export var switch_cooldown_duration: float = 10.0
-var active_slot: int = 0
-# Хранит для каждого слота (0, 1, 2): { "hp": float, "souls": int, "cooldown": float }
-var hero_states: Dictionary = {}
-var switch_tween: Tween = null
-
 signal hp_changed(current_hp: float, max_hp: float)
 signal damage_received(amount: float, current_hp: float, max_hp: float)
 signal souls_changed(current_souls: int, required_souls: int)
 signal spell_card_casted(hero_data: HeroData, duration: float)
 
+@export var party_heroes: Array[HeroData] = [] # [0] Маша, [1] Алиса, [2] Валя
 @export var current_hero: HeroData
+@export var switch_cooldown_duration: float = 10.0
 @export var soul_magnet_radius: float = 1.5 # Базовый радиус притяжения Душ Духов
 @export var can_manual_aim: bool = true # Задел под будущий бонус / талант
 
@@ -34,13 +28,20 @@ signal spell_card_casted(hero_data: HeroData, duration: float)
 @onready var attack_timer: Timer = %AttackTimer
 @onready var frost_trail: GPUParticles3D = %FrostTrail
 
+var active_slot: int = 0
+# Хранит для каждого слота (0, 1, 2): { "hp": float, "souls": int, "cooldown": float }
+var hero_states: Dictionary = {}
 var current_hp: float = 100.0
 var current_souls: int = 0
 var arena_radius: float = 13.5
-const MAX_SOUL_LIGHT_ENERGY: float = 6.5
+var is_casting_spell: bool = false
+var sparkle_timer: float = 0.0
+
 var light_tween: Tween = null
 var flash_tween: Tween = null
 var damage_flash_tween: Tween = null
+var switch_tween: Tween = null
+
 
 func _ready() -> void:
 	camera_rig.top_level = true
@@ -64,28 +65,7 @@ func _ready() -> void:
 	if party_heroes.size() > 0 and party_heroes[0]:
 		switch_to_hero(0, true)
 
-		
-func apply_hero_shell(data: HeroData) -> void:
-		current_hero = data
-		current_hp = data.max_hp
-		staff_light.light_color = data.theme_color
-		attack_timer.wait_time = data.attack_cooldown
-		if frost_trail.process_material is ParticleProcessMaterial:
-			frost_trail.process_material.color = data.theme_color
 
-		
-		if data.sprite_frames:
-			anim_sprite.sprite_frames = data.sprite_frames
-			if anim_sprite.sprite_frames.has_animation("idle"):
-				anim_sprite.play("idle")
-				
-		hp_changed.emit(current_hp, data.max_hp)
-		souls_changed.emit(current_souls, data.souls_required)
-		
-		_update_soul_light()
-		
-
-	
 func _unhandled_input(event: InputEvent) -> void:
 	if is_casting_spell:
 		return
@@ -99,9 +79,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		switch_to_hero(1)
 	elif event.is_action_pressed("select_hero_3"):
 		switch_to_hero(2)
-			
-	
-			
+
+
 func _physics_process(delta: float) -> void:
 	# Уменьшаем таймер отката у ушедших в запас героинь
 	for slot in hero_states.keys():
@@ -116,7 +95,7 @@ func _physics_process(delta: float) -> void:
 	if is_casting_spell:
 		velocity = Vector3.ZERO
 		frost_trail.emitting = false
-		_sync_sprite_shader() # <-- Первый вызов (во время каста)
+		_sync_sprite_shader()
 		camera_rig.global_position = camera_rig.global_position.lerp(global_position, 8.0 * delta)
 		return
 
@@ -130,21 +109,22 @@ func _physics_process(delta: float) -> void:
 	# Обычное движение
 	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	var target_vel := Vector3(input_dir.x, 0.0, input_dir.y) * current_hero.move_speed
-	
+
 	velocity = velocity.lerp(target_vel, current_hero.acceleration * delta)
 	move_and_slide()
 	frost_trail.emitting = velocity.length() > 0.5
-	
+
 	var flat_pos := Vector2(global_position.x, global_position.z)
 	if flat_pos.length() > arena_radius:
 		flat_pos = flat_pos.normalized() * arena_radius
 		global_position.x = flat_pos.x
 		global_position.z = flat_pos.y
-		
+
 	_update_animation(input_dir)
-	_sync_sprite_shader() # <-- Второй вызов (при обычном движении)
-	
+	_sync_sprite_shader()
+
 	camera_rig.global_position = camera_rig.global_position.lerp(global_position, 8.0 * delta)
+
 
 func _sync_sprite_shader() -> void:
 	var mat := anim_sprite.material_override as ShaderMaterial
@@ -153,22 +133,22 @@ func _sync_sprite_shader() -> void:
 		mat.set_shader_parameter("sprite_texture", tex)
 		mat.set_shader_parameter("flip_h", anim_sprite.flip_h)
 
-	
+
 func _update_animation(input_dir: Vector2) -> void:
 	if input_dir.x != 0:
 		anim_sprite.flip_h = input_dir.x < 0
-		
+
 	if not anim_sprite.sprite_frames:
 		return
-		
+
 	var target_anim := "run" if input_dir.length() > 0.1 else "idle"
 	if anim_sprite.sprite_frames.has_animation(target_anim) and anim_sprite.animation != target_anim:
 		anim_sprite.play(target_anim)
-		
+
 
 func take_damage(raw_amount: float) -> void:
 	# Единственная точка изменения HP: любой источник урона вызывает этот метод.
-	if not current_hero or current_hp <= 0.0 or raw_amount <= 0.0:
+	if not current_hero or current_hp <= 0.0 or raw_amount <= 0.0 or is_casting_spell:
 		return
 
 	var reduction := clampf(current_hero.damage_reduction, 0.0, 1.0)
@@ -200,14 +180,15 @@ func _set_damage_flash_amount(value: float) -> void:
 	if mat:
 		mat.set_shader_parameter("damage_flash_amount", value)
 
+
 func add_winter_soul(amount: int = 1) -> void:
 	if not current_hero:
 		return
 	current_souls = min(current_hero.souls_required, current_souls + amount)
 	souls_changed.emit(current_souls, current_hero.souls_required)
 	_update_soul_light()
+
 	# Яркая белая вспышка спрайта при поглощении Души Духа
-	# В add_winter_soul(amount: int = 1):
 	if flash_tween and flash_tween.is_valid():
 		flash_tween.kill()
 	var mat := anim_sprite.material_override as ShaderMaterial
@@ -215,11 +196,8 @@ func add_winter_soul(amount: int = 1) -> void:
 		mat.set_shader_parameter("flash_amount", 1.0)
 		flash_tween = create_tween()
 		flash_tween.tween_method(func(val: float): mat.set_shader_parameter("flash_amount", val), 1.0, 0.0, 0.18)
-		
-	
 
 
-	
 func _spawn_sparkle_around_player() -> void:
 	if not SPELL_VFX_SCENE:
 		return
@@ -239,17 +217,17 @@ func activate_spell_card() -> void:
 	if is_casting_spell or not current_hero:
 		return
 	is_casting_spell = true
-	
+
 	# 1. Запускаем экранную вспышку
 	spell_cast_started.emit(current_hero)
-	
+
 	# 2. Спавним главный магический эффект fx_spell поверх/вокруг игрока
 	if SPELL_VFX_SCENE:
 		var spell_vfx := SPELL_VFX_SCENE.instantiate()
 		get_parent().add_child(spell_vfx)
 		spell_vfx.global_position = global_position + Vector3(0.0, 0.2, 0.05)
 		spell_vfx.play_effect("fx_spell", Color.WHITE)
-	
+
 	# 3. Проигрываем анимацию activate_spell у героини
 	if anim_sprite.sprite_frames and anim_sprite.sprite_frames.has_animation("activate_spell"):
 		anim_sprite.sprite_frames.set_animation_loop("activate_spell", false)
@@ -257,13 +235,13 @@ func activate_spell_card() -> void:
 		await anim_sprite.animation_finished
 	else:
 		await get_tree().create_timer(1.8).timeout
-	
+
 	# 4. Сбрасываем души, гасим свет и возвращаем управление
 	current_souls = 0
 	souls_changed.emit(current_souls, current_hero.souls_required)
 	_update_soul_light()
 	is_casting_spell = false
-	
+
 	# 5. Вызываем сам эффект спелл-карты героини (один раз!)
 	var spell_duration := 3.0
 	if current_hero.spell_card_scene:
@@ -278,13 +256,8 @@ func activate_spell_card() -> void:
 	spell_card_casted.emit(current_hero, spell_duration)
 
 
-	
-
 func _on_attack_timer_timeout() -> void:
 	if not current_hero or is_casting_spell:
-		return
-		
-	if not current_hero:
 		return
 
 	var shoot_dir := Vector3.ZERO
@@ -292,7 +265,7 @@ func _on_attack_timer_timeout() -> void:
 	# 1. Если открыт бонус ручного прицеливания и зажата ЛКМ — стреляем строго по курсору
 	if can_manual_aim and Input.is_action_pressed("manual_fire"):
 		shoot_dir = _get_mouse_aim_direction()
-		anim_sprite.flip_h = shoot_dir.x < 0 # Поворачиваем спрайт Маши в сторону выстрела
+		anim_sprite.flip_h = shoot_dir.x < 0
 	else:
 		# 2. Иначе работает классическая автоатака по ближайшему врагу в attack_range
 		var enemies := get_tree().get_nodes_in_group("enemies")
@@ -320,7 +293,7 @@ func _on_attack_timer_timeout() -> void:
 
 	var bolt := MAGIC_BOLT_SCENE.instantiate()
 	get_parent().add_child(bolt)
-	bolt.setup(global_position, shoot_dir, 15.0, 15.0)
+	bolt.setup(global_position, shoot_dir, current_hero.attack_damage, current_hero.projectile_speed)
 
 
 
@@ -345,27 +318,31 @@ func _get_mouse_aim_direction() -> Vector3:
 	return Vector3.FORWARD
 
 
-# ДУШИ ДУХОВ
+# --- ДУШИ ДУХОВ ---
 
 func increase_magnet_radius(bonus_amount: float) -> void:
 	soul_magnet_radius += bonus_amount
 
+
 # Бонус «Тотальный сбор»: притягивает ВСЕ души на арене независимо от расстояния
 func magnetize_all_souls() -> void:
 	get_tree().call_group("souls", "force_magnetize")
+
 
 func _update_soul_light() -> void:
 	if not staff_light or not current_hero:
 		return
 	var ratio := clampf(float(current_souls) / float(max(1, current_hero.souls_required)), 0.0, 1.0)
 	var target_energy := lerpf(0.0, MAX_SOUL_LIGHT_ENERGY, ratio)
-	
+
 	if light_tween and light_tween.is_valid():
 		light_tween.kill()
 	light_tween = create_tween()
 	light_tween.tween_property(staff_light, "light_energy", target_energy, 0.25)
-	
-	
+
+
+# --- РОТАЦИЯ ОТРЯДА ---
+
 func switch_to_hero(slot_index: int, is_initial: bool = false) -> void:
 	if slot_index < 0 or slot_index >= party_heroes.size():
 		return
@@ -398,7 +375,7 @@ func switch_to_hero(slot_index: int, is_initial: bool = false) -> void:
 	current_hp = state["hp"]
 	current_souls = state["souls"]
 
-	# Применяем визуал и характеристики (НЕ сбрасывая current_hp в max_hp!)
+	# Применяем визуал и характеристики (не сбрасывая current_hp в max_hp)
 	staff_light.light_color = target_hero.theme_color
 	attack_timer.wait_time = target_hero.attack_cooldown
 	if frost_trail.process_material is ParticleProcessMaterial:
@@ -416,6 +393,7 @@ func switch_to_hero(slot_index: int, is_initial: bool = false) -> void:
 
 	if not is_initial:
 		_play_materialize_effect()
+
 
 func _play_materialize_effect() -> void:
 	var mat := anim_sprite.material_override as ShaderMaterial

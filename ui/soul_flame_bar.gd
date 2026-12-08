@@ -69,7 +69,7 @@ func set_souls(current_souls: int, required_souls: int) -> void:
 	is_ready = current_souls >= required_souls and required_souls > 0
 
 	if info_label:
-		info_label.text = "SPELL READY [SPACE]" if is_ready else "%d / %d" % [current_souls, required_souls]
+		info_label.text = "SPELL READY!" if is_ready else "%d / %d" % [current_souls, required_souls]
 
 	if fill_tween and fill_tween.is_valid():
 		fill_tween.kill()

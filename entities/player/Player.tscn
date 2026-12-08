@@ -7,6 +7,11 @@
 [ext_resource type="Shader" uid="uid://b5xq0vre7pxqw" path="res://entities/player/flash_soul.gdshader" id="4_g3lhm"]
 [ext_resource type="Resource" uid="uid://cjilcdwr1y8ay" path="res://resources/AliceData.tres" id="4_rl6fg"]
 [ext_resource type="Resource" uid="uid://1krai1mkbo27" path="res://resources/ValyaData.tres" id="5_q57vx"]
+[ext_resource type="Script" uid="uid://cf1f50vxsryy8" path="res://entities/player/states/PlayerStateMachine.gd" id="8_rl6fg"]
+[ext_resource type="Script" uid="uid://benhvpr51k3af" path="res://entities/player/states/IdleState.gd" id="9_2rv2u"]
+[ext_resource type="Script" uid="uid://byybs2w0svx7f" path="res://entities/player/states/MoveState.gd" id="10_mq27t"]
+[ext_resource type="Script" uid="uid://bmmetp2rxdpka" path="res://entities/player/states/CastSpellState.gd" id="11_kwk8g"]
+[ext_resource type="Script" uid="uid://bm4ua0mpk4faq" path="res://entities/player/states/DeadState.gd" id="12_2a181"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mdck7"]
 radius = 0.35
@@ -93,3 +98,19 @@ amount = 20
 lifetime = 1.5
 process_material = SubResource("ParticleProcessMaterial_mdck7")
 draw_pass_1 = SubResource("QuadMesh_471bn")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1514378019 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("8_rl6fg")
+initial_state = NodePath("IdleState")
+
+[node name="IdleState" type="Node" parent="StateMachine" unique_id=586954211]
+script = ExtResource("9_2rv2u")
+
+[node name="MoveState" type="Node" parent="StateMachine" unique_id=929355132]
+script = ExtResource("10_mq27t")
+
+[node name="CastSpellState" type="Node" parent="StateMachine" unique_id=565102700]
+script = ExtResource("11_kwk8g")
+
+[node name="DeadState" type="Node" parent="StateMachine" unique_id=1750185478]
+script = ExtResource("12_2a181")
